@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müşteri Kontrol Paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+      <div class="login-card">
+        <div class="login-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="login-title">Kontrol Paneli</div>
+        <div class="login-sub">Devam etmek için giriş yapın</div>
+        <div class="field-group">
+          <label class="field-label">Kullanıcı Adı</label>
+          <input type="text" id="username" placeholder="admin" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Şifre</label>
+          <input type="password" id="password" placeholder="••••••" />
+        </div>
+        <button class="login-btn" onclick="doLogin()">Giriş Yap</button>
+        <div class="login-error" id="login-error">Kullanıcı adı veya şifre hatalı.</div>
+        <div class="login-hint">Demo: admin / 1234</div>
+      </div>
+    </div>
+
+    <div id="main-app">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-logo">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="topbar-title">Kontrol Paneli</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-badge" id="user-badge">Hoşgeldiniz, admin</span>
+          <button class="logout-btn" onclick="doLogout()">Çıkış Yap</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" id="tab-customers" onclick="switchTab('customers')">Müşteriler</div>
+        <div class="tab" id="tab-calendar" onclick="switchTab('calendar')">Takvim</div>
+      </div>
+
+      <div class="content">
+        <div id="customers-panel">
+          <div class="panel-header">
+            <div class="panel-title">Müşteri Listesi</div>
+            <button class="add-btn" onclick="openAddModal()">+ Yeni Müşteri</button>
+          </div>
+          <div class="customers-grid" id="customers-grid"></div>
+        </div>
+
+        <div id="calendar-panel">
+          <div class="panel-header">
+            <div class="panel-title">Takvim</div>
+            <button class="add-btn" onclick="openEventModal(null)">+ Etkinlik Ekle</button>
+          </div>
+          <div class="calendar-container">
+            <div class="cal-header">
+              <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+              <span class="cal-month" id="cal-month-label"></span>
+              <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+            </div>
+            <div class="cal-grid" id="cal-grid">
+              <div class="cal-day-label">Pzt</div>
+              <div class="cal-day-label">Sal</div>
+              <div class="cal-day-label">Çar</div>
+              <div class="cal-day-label">Per</div>
+              <div class="cal-day-label">Cum</div>
+              <div class="cal-day-label">Cmt</div>
+              <div class="cal-day-label">Paz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="add-modal">
+      <div class="modal">
+        <div class="modal-title">Yeni Müşteri Ekle</div>
+        <div class="modal-field">
+          <label class="field-label">Ad</label>
+          <input type="text" id="f-ad" placeholder="Ad" />
+        </div>
+        <div class="modal-field">
+          <label class="field-label">Soyad</label>
+          <input type="text" id="f-soyad" placeholder="Soyad" />
+        </div>
+        <div class="modal-field">
+          <label class="field-label">İş Adı</label>
+          <input type="text" id="f-is" placeholder="Şirket / İş adı" />
+        </div>
+        <div class="modal-field">
+          <label class="field-label">Açıklama</label>
+          <textarea id="f-aciklama" placeholder="Kısa açıklama..."></textarea>
+        </div>
+        <div class="modal-field">
+          <label class="field-label">İş Alım Tarihi</label>
+          <input type="date" id="f-tarih" />
+        </div>
+        <div class="modal-actions">
+          <button class="modal-cancel" onclick="closeAddModal()">İptal</button>
+          <button class="modal-save" onclick="saveCustomer()">Kaydet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="event-modal">
+      <div class="modal">
+        <div class="modal-title" id="event-modal-title">Etkinlik Ekle</div>
+        <div class="modal-field">
+          <label class="field-label">Başlık</label>
+          <input type="text" id="ev-title" placeholder="Toplantı, Görüşme..." />
+        </div>
+        <div class="modal-field">
+          <label class="field-label">Tarih</label>
+          <input type="date" id="ev-date" />
+        </div>
+        <div class="modal-actions">
+          <button class="modal-cancel" onclick="closeEventModal()">İptal</button>
+          <button class="modal-save" onclick="saveEvent()">Kaydet</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
